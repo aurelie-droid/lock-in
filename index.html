@@ -1287,10 +1287,9 @@ const ic=(n,s)=>{s=s||24;return '<svg class="i" width="'+s+'" height="'+s+'" vie
 const HAB=[
   {id:'move',label:'Bouger 30 min',t1:'Bouger',t2:'30 minutes',k:1,icon:'pulse',tone:'pe2',fam:'pe'},
   {id:'eat',label:'Bien manger',t1:'Bien',t2:'manger',k:2,icon:'apple',tone:'gr2',fam:'gr'},
-  {id:'learn',label:'15 min pour apprendre',t1:'Apprendre',t2:'15 minutes',k:1,icon:'book',tone:'ye2',fam:'ye'},
-  {id:'unplug',label:'Un moment pour moi',t1:'Un moment',t2:'pour moi',k:1,sub:'à la place du scroll',icon:'heart',tone:'pi2',fam:'pi'},
+  {id:'unplug',label:'Mon moment pour moi',t1:'Mon moment',t2:'pour moi',k:1,sub:'apprendre, souffler, créer',icon:'heart',tone:'pi2',fam:'pi'},
   {id:'sleep',label:'Dormir 7 à 9 h',t1:'Dormir',t2:'7 à 9 h',k:1,icon:'moon',tone:'la3',fam:'la'},
-  {id:'water',label:'Boire 2 L d’eau',t1:'Boire',t2:'2 L d’eau',k:1,icon:'drop',tone:'bl2',fam:'bl',bonus:true}
+  {id:'water',label:'Boire 2 L d’eau',t1:'Boire',t2:'2 L d’eau',k:1,icon:'drop',tone:'bl2',fam:'bl'}
 ];
 
 const RULE_H=['<span class="k">3 séances</span> de renfo par semaine','<span class="k">Bouger</span> 30 minutes par jour','Bien <span class="k">nourrir</span> son corps','15 minutes par jour pour <span class="k">apprendre</span>','Remplacer le <span class="k">scroll</span> par un moment qui fait du bien','<span class="k">7 à 9 heures</span> de sommeil par nuit'];
@@ -1394,8 +1393,23 @@ const fAdv=a=>fkg(a.kg)+' kg · '+(a.lo===a.hi?a.lo:a.lo+'-'+a.hi)+' reps';
 /* ---------- état ---------- */
 const KEY='lockin-pastel-v1';
 const blank=()=>({d:{},ex:{},todo:{},custom:[],ts:0,cal:{},wt:{},dep:{},act:{},prof:{},hv:{}});
+/* fusion « apprendre » + « moment pour moi » : toute journée cochée sur l'une ou l'autre l'est sur « Mon moment pour moi » (id 'unplug').
+   Idempotent : sans effet sur des données déjà migrées. Rien d'autre n'est touché. */
+function migrate(st){
+  try{
+    if(!st||typeof st!=='object'||!st.d||typeof st.d!=='object')return st;
+    Object.keys(st.d).forEach(k=>{const a=st.d[k];if(!Array.isArray(a)||a.indexOf('learn')<0)return;
+      const b=a.filter(x=>x!=='learn');if(b.indexOf('unplug')<0)b.push('unplug');st.d[k]=b;});
+  }catch(e){}
+  return st;
+}
 let S=blank();
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r));}catch(e){}
+try{const r=localStorage.getItem(KEY);if(r){
+  /* copie de sécurité des données telles qu'elles étaient avant la fusion */
+  if(r.indexOf('"learn"')>-1&&!localStorage.getItem(KEY+'-avant-fusion'))localStorage.setItem(KEY+'-avant-fusion',r);
+  S=Object.assign(blank(),migrate(JSON.parse(r)));
+  if(r.indexOf('"learn"')>-1)localStorage.setItem(KEY,JSON.stringify(S));
+}}catch(e){}
 try{const r0=localStorage.getItem(KEY),tg=new Date().toISOString().slice(0,10);
   if(r0&&r0.length>20&&!localStorage.getItem(KEY+'-bak-'+tg)){localStorage.setItem(KEY+'-bak-'+tg,r0);
     const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(KEY+'-bak-')===0)ks.push(k);}
@@ -1411,7 +1425,7 @@ function fmt(i){const d=dateOf(i);return DOW[d.getUTCDay()]+' '+d.getUTCDate()+'
 function todayIdx(){const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-START)/864e5);}
 const D=i=>S.d[i]||[];
 const has=(i,h)=>D(i).indexOf(h)>-1;
-const FULL=6,TOT=7;/* 6 habitudes + le renfo = 7 cases ; 6 cases suffisent pour fermer l'anneau */
+const FULL=6,TOT=6;/* 5 habitudes + le renfo = 6 cases ; il faut les 6 pour fermer l'anneau */
 const hab=i=>HAB.filter(h=>has(i,h.id)).length;
 const score=i=>hab(i)+(has(i,'renfo')?1:0);
 const renfoWeek=w=>range(7).filter(k=>has(w*7+k,'renfo')).length;
@@ -1427,7 +1441,7 @@ function xp(){let x=0;for(let i=0;i<N;i++){const s=hab(i);x+=s*10;if(has(i,'renf
 function level(x){let l=0;for(let k=0;k<LEVELS.length;k++)if(x>=LEVELS[k][0])l=k;return l;}
 const BADGES=[
   {id:'first',t:'pi2',n:'Premier pas',d:'Cocher une première case',ic:'check',f:()=>range(N).some(i=>D(i).length>0)},
-  {id:'perfect',t:'pe3',n:'Journée parfaite',d:'6 cases sur 7 le même jour',ic:'flame',f:()=>range(N).some(i=>score(i)>=FULL)},
+  {id:'perfect',t:'pe3',n:'Journée parfaite',d:'Les 6 cases le même jour',ic:'flame',f:()=>range(N).some(i=>score(i)>=FULL)},
   {id:'s3',t:'ye2',n:'Série de 3',d:'3 jours d’affilée sur une habitude',ic:'pulse',f:()=>HAB.some(h=>runs(h.id).best>=3)},
   {id:'s7',t:'gr3',n:'Semaine de feu',d:'7 jours d’affilée sur une habitude',ic:'flame',f:()=>HAB.some(h=>runs(h.id).best>=7)},
   {id:'trio',t:'pe2',n:'Trio de fer',d:'3 séances de renfo en une semaine',ic:'dumbbell',f:()=>range(6).some(w=>renfoWeek(w)>=3)},
@@ -1510,7 +1524,7 @@ function restoreFrom(txt){
   if(!st||typeof st.d!=='object'){toast('Ce n’est pas une sauvegarde Lock-in');return false;}
   if(!confirm('Remplacer tes données actuelles par cette sauvegarde ?'))return false;
   try{localStorage.setItem(KEY+'-avant-restauration',JSON.stringify(S));}catch(e){}
-  S=Object.assign(blank(),st);save();render();toast('Sauvegarde restaurée');return true;
+  S=Object.assign(blank(),migrate(st));save();render();toast('Sauvegarde restaurée');return true;
 }
 function dataSection(){
   const days=Object.keys(S.d).filter(i=>S.d[i]&&S.d[i].length).length,loads=Object.keys(S.ex).filter(k=>S.ex[k]&&S.ex[k].kg!=null).length;
@@ -1542,7 +1556,7 @@ async function initRemote(){
     const snap=await ref.get();
     if(snap.exists){
       const r=snap.data();
-      if(r&&r.state){const rs=JSON.parse(r.state);if((rs.ts||0)>(S.ts||0)){S=Object.assign(blank(),rs);persistLocal();render();}}
+      if(r&&r.state){const rs=JSON.parse(r.state);if((rs.ts||0)>(S.ts||0)){S=Object.assign(blank(),migrate(rs));persistLocal();render();}}
       syncMode='cloud';
     }else{syncMode='cloud';if(S.ts)flush();}
     if(tab==='suivi')render();
@@ -1809,10 +1823,10 @@ function viewToday(){
   const dayPill=t<0?'Départ le 16 novembre':(t>=N?'Challenge terminé':'Jour '+(Math.min(t,N-1)+1)+' sur '+N);
   let h=banner(dayPill,'<span class="l">Opération</span><br>Lock-in','6 semaines, 6 règles : commencer 2027 à notre prime.','la3');
   const wk=Math.floor(i/7),rest=FULL-s,stk=streakDays();
-  const msg2=s>=TOT?'Les 7 cases, bravo.':(s>=FULL?'Anneau complet. Bravo.':(s===0?'Une première case pour lancer la journée.':'Encore '+rest+(rest>1?' cases':' case')+' pour fermer l’anneau.'));
+  const msg2=(s>=FULL?'Anneau complet, les 6 cases. Bravo.':(s===0?'Une première case pour lancer la journée.':'Encore '+rest+(rest>1?' cases':' case')+' pour fermer l’anneau.'));
   const DL=['L','M','M','J','V','S','D'];
-  h+='<section class="block"><div class="card prog"><div class="ptop"><div class="pl">'+(i===t?'<span class="pill red">Aujourd’hui</span>':'<span class="pill">Jour '+(i+1)+' sur '+N+'</span>')+'</div><span class="pstreak">'+ic('flame',18)+'<b>'+stk+'</b> '+(stk>1?'jours':'jour')+' d’affilée</span></div><h2 class="pdate">'+fmt(i)+'</h2><div class="pmain"><div class="pring'+(s>=FULL?' done':'')+'">'+ring1(96,11,Math.min(1,s/FULL),'day'+i,s>=FULL?SOFT2:SOFT,'Cases du jour : '+s+' sur 7, 6 ferment l’anneau')+'<span class="pnum"><b class="cnt" data-k="n'+i+'" data-v="'+s+'">'+s+'</b><i>/ 7</i></span></div><div class="ptxt"><span class="pmsg">'+msg2+'</span><span class="phint">'+'6 cases sur 7 ferment l’anneau. 3 cases valident le jour.'+'</span></div></div>';
-  h+='<div class="pweek"><button class="wnav" data-act="day" data-d="-7" aria-label="Semaine précédente"'+(wk<=0?' disabled':'')+'>'+ic('chevL',20)+'</button>'+range(7).map(k=>{const di=wk*7+k;if(di>=N)return '<span></span>';const sc=score(di);return '<button class="pday'+(di===i?' sel':'')+(di===t?' now':'')+(di>t?' fut':'')+'" data-act="seld" data-i="'+di+'" aria-label="'+fmt(di)+', '+sc+' cases sur 7"><span class="dl">'+DL[k]+'</span>'+ring1(40,5,Math.min(1,sc/FULL),'w'+di,SOFT,'',`<text x="20" y="24.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2D2756">${dateOf(di).getUTCDate()}</text>`)+'</button>';}).join('')+'<button class="wnav" data-act="day" data-d="7" aria-label="Semaine suivante"'+(wk>=5?' disabled':'')+'>'+ic('chevR',20)+'</button></div></div></section>';
+  h+='<section class="block"><div class="card prog"><div class="ptop"><div class="pl">'+(i===t?'<span class="pill red">Aujourd’hui</span>':'<span class="pill">Jour '+(i+1)+' sur '+N+'</span>')+'</div><span class="pstreak">'+ic('flame',18)+'<b>'+stk+'</b> '+(stk>1?'jours':'jour')+' d’affilée</span></div><h2 class="pdate">'+fmt(i)+'</h2><div class="pmain"><div class="pring'+(s>=FULL?' done':'')+'">'+ring1(96,11,Math.min(1,s/FULL),'day'+i,s>=FULL?SOFT2:SOFT,'Cases du jour : '+s+' sur 6')+'<span class="pnum"><b class="cnt" data-k="n'+i+'" data-v="'+s+'">'+s+'</b><i>/ 6</i></span></div><div class="ptxt"><span class="pmsg">'+msg2+'</span><span class="phint">'+'Les 6 cases ferment l’anneau. 3 cases valident le jour.'+'</span></div></div>';
+  h+='<div class="pweek"><button class="wnav" data-act="day" data-d="-7" aria-label="Semaine précédente"'+(wk<=0?' disabled':'')+'>'+ic('chevL',20)+'</button>'+range(7).map(k=>{const di=wk*7+k;if(di>=N)return '<span></span>';const sc=score(di);return '<button class="pday'+(di===i?' sel':'')+(di===t?' now':'')+(di>t?' fut':'')+'" data-act="seld" data-i="'+di+'" aria-label="'+fmt(di)+', '+sc+' cases sur 6"><span class="dl">'+DL[k]+'</span>'+ring1(40,5,Math.min(1,sc/FULL),'w'+di,SOFT,'',`<text x="20" y="24.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2D2756">${dateOf(di).getUTCDate()}</text>`)+'</button>';}).join('')+'<button class="wnav" data-act="day" data-d="7" aria-label="Semaine suivante"'+(wk>=5?' disabled':'')+'>'+ic('chevR',20)+'</button></div></div></section>';
   h+='<section class="block"><div class="sec-title"><h3>Mes <span class="k">cases</span> du jour</h3></div><div class="tiles">';
   HAB.forEach((b,k)=>{const on=has(i,b.id);h+='<button class="tile ccard '+b.tone+(on?' on':'')+'" data-act="tick" data-h="'+b.id+'" aria-pressed="'+on+'"><span class="top"><span class="ico">'+ic(b.icon)+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt">'+(b.k===1?'<b>'+b.t1+'</b><span class="l">'+b.t2+'</span>':'<span class="l">'+b.t1+'</span><b>'+b.t2+'</b>')+(b.sub?'<span class="sub">'+b.sub+'</span>':'')+'</span></button>';});
   const w=Math.floor(i/7),rc=renfoWeek(w),ron=has(i,'renfo');
@@ -1836,7 +1850,7 @@ function viewSuivi(){
   for(let w=0;w<6;w++){
     h+='<span class="wk">S'+(w+1)+'</span>';
     for(let k=0;k<7;k++){const i=w*7+k,s=score(i),fut=i>t;const lv=s===0?0:s<=2?1:s<=4?2:s<FULL?3:4;
-      h+='<button class="cell l'+lv+(fut?' fut':'')+(i===sel?' sel':'')+(has(i,'renfo')?' rn':'')+'" data-act="goto" data-i="'+i+'"'+(fut?' disabled':'')+' aria-label="'+fmt(i)+', '+s+' cases sur 7">'+dateOf(i).getUTCDate()+'</button>';}
+      h+='<button class="cell l'+lv+(fut?' fut':'')+(i===sel?' sel':'')+(has(i,'renfo')?' rn':'')+'" data-act="goto" data-i="'+i+'"'+(fut?' disabled':'')+' aria-label="'+fmt(i)+', '+s+' cases sur 6">'+dateOf(i).getUTCDate()+'</button>';}
     h+='<span class="rf">'+renfoWeek(w)+'/3</span>';
   }
   h+='</div></div></section>';
@@ -2039,7 +2053,7 @@ function pasteHealth(){
   }).catch(()=>toast('Lecture du presse-papiers impossible'));
 }
 /* ---------- mise à jour automatique : recharge si une version plus récente est en ligne ---------- */
-var APPVER='25 nov. 21h50';
+var APPVER='2 déc. 23h10';
 function checkUpdate(manual){
   try{
     fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
