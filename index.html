@@ -1831,7 +1831,7 @@ function viewToday(){
   const TL={};
   HAB.forEach((b,k)=>{const on=has(i,b.id);TL[b.id]='<button class="tile ccard '+b.tone+(on?' on':'')+'" data-act="tick" data-h="'+b.id+'" aria-pressed="'+on+'"><span class="top"><span class="ico">'+ic(b.icon)+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt">'+(b.k===1?'<b>'+b.t1+'</b><span class="l">'+b.t2+'</span>':'<span class="l">'+b.t1+'</span><b>'+b.t2+'</b>')+(b.sub?'<span class="sub">'+b.sub+'</span>':'')+'</span></button>';});
   const w=Math.floor(i/7),rc=renfoWeek(w),ron=has(i,'renfo');
-  TL.renfo='<button class="tile ccard pe3'+(ron?' on':'')+'" data-act="tick" data-h="renfo" aria-pressed="'+ron+'"><span class="top"><span class="ico">'+ic('dumbbell')+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt"><span class="l">Séance</span><b>de renfo</b><span class="sub">'+rc+' sur 3 cette semaine</span></span></button>';
+  TL.renfo='<button class="tile ccard pe3'+(ron?' on':'')+'" data-act="tick" data-h="renfo" aria-pressed="'+ron+'"><span class="top"><span class="ico">'+ic('dumbbell')+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt"><span class="l">Séance</span><b>de renfo</b></span></button>';
   h+=['renfo','eat','unplug','sleep','water','move'].map(id=>TL[id]||'').join('');
   h+='</div>';
   if(!ok)h+='<p class="locked-note">Ce jour n’est pas encore arrivé, tu pourras cocher le moment venu.</p>';
@@ -2055,7 +2055,7 @@ function pasteHealth(){
   }).catch(()=>toast('Lecture du presse-papiers impossible'));
 }
 /* ---------- mise à jour automatique : recharge si une version plus récente est en ligne ---------- */
-var APPVER='3 déc. 12h15';
+var APPVER='3 déc. 12h20';
 function checkUpdate(manual){
   try{
     fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
