@@ -1287,7 +1287,7 @@ const ic=(n,s)=>{s=s||24;return '<svg class="i" width="'+s+'" height="'+s+'" vie
 const HAB=[
   {id:'move',label:'Bouger 30 min',t1:'Bouger',t2:'30 minutes',k:1,icon:'pulse',tone:'ye2',fam:'ye'},
   {id:'eat',label:'Bien manger',t1:'Bien',t2:'manger',k:2,icon:'apple',tone:'gr2',fam:'gr'},
-  {id:'unplug',label:'Mon moment pour moi',t1:'Mon moment',t2:'pour moi',k:1,sub:'apprendre, souffler, créer',icon:'heart',tone:'pi2',fam:'pi'},
+  {id:'unplug',label:'Mon moment pour moi',t1:'Mon moment',t2:'pour moi',k:1,icon:'heart',tone:'pi2',fam:'pi'},
   {id:'sleep',label:'Dormir 7 à 9 h',t1:'Dormir',t2:'7 à 9 h',k:1,icon:'moon',tone:'la3',fam:'la'},
   {id:'water',label:'Boire 2 L d’eau',t1:'Boire',t2:'2 L d’eau',k:1,icon:'drop',tone:'bl2',fam:'bl'}
 ];
@@ -2055,7 +2055,7 @@ function pasteHealth(){
   }).catch(()=>toast('Lecture du presse-papiers impossible'));
 }
 /* ---------- mise à jour automatique : recharge si une version plus récente est en ligne ---------- */
-var APPVER='3 déc. 12h05';
+var APPVER='3 déc. 12h15';
 function checkUpdate(manual){
   try{
     fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
