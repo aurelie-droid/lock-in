@@ -1900,7 +1900,7 @@ function viewProg(){
 
 function viewRegles(){
   let h=banner('Les 6 règles','<span class="l">Mes</span><br>engagements','Pas besoin d’être parfaite, l’important est de rester régulière.','la2');
-  h+='<section class="block rlist">'+RULES.map((r,k)=>'<details class="rrow '+['pe1','pe1','gr1','ye1','pi1','la1'][k]+'"><summary><span class="rico">'+ic(r.icon)+'</span><h3>'+RULE_H[k]+'</h3><span class="rch">'+ic('chevR',20)+'</span></summary><div class="rbody"><p>'+r.p+'</p><ul class="tips">'+r.tips.map((x,j)=>'<li><span class="tico">'+ic(RULE_I[k][j],22)+'</span><div><b>'+RULE_T[k][j]+'</b><span>'+x+'</span></div></li>').join('')+'</ul></div></details>').join('')+'</section>';
+  h+='<section class="block rlist">'+RULES.map((r,k)=>'<details class="rrow '+['pe1','ye1','gr1','pi1','pi1','la1'][k]+'"><summary><span class="rico">'+ic(r.icon)+'</span><h3>'+RULE_H[k]+'</h3><span class="rch">'+ic('chevR',20)+'</span></summary><div class="rbody"><p>'+r.p+'</p><ul class="tips">'+r.tips.map((x,j)=>'<li><span class="tico">'+ic(RULE_I[k][j],22)+'</span><div><b>'+RULE_T[k][j]+'</b><span>'+x+'</span></div></li>').join('')+'</ul></div></details>').join('')+'</section>';
   h+='<div class="closing goal"><span class="gbig" aria-hidden="true">'+ic('flag',170)+'</span><span class="gdate">27.12.2026</span><h3>Le but du <span class="k">27 décembre</span></h3><p>Terminer en étant fière du temps qu’on s’est accordé et des habitudes construites. Il y aura des jours plus faciles que d’autres, et c’est normal. On cherche la régularité et la progression, pas la perfection.</p></div>';
   h+=dataSection();
   return h;
@@ -2055,7 +2055,7 @@ function pasteHealth(){
   }).catch(()=>toast('Lecture du presse-papiers impossible'));
 }
 /* ---------- mise à jour automatique : recharge si une version plus récente est en ligne ---------- */
-var APPVER='3 déc. 12h20';
+var APPVER='3 déc. 12h30';
 function checkUpdate(manual){
   try{
     fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
