@@ -1828,9 +1828,11 @@ function viewToday(){
   h+='<section class="block"><div class="card prog"><div class="ptop"><div class="pl">'+(i===t?'<span class="pill red">Aujourd’hui</span>':'<span class="pill">Jour '+(i+1)+' sur '+N+'</span>')+'</div><span class="pstreak">'+ic('flame',18)+'<b>'+stk+'</b> '+(stk>1?'jours':'jour')+' d’affilée</span></div><h2 class="pdate">'+fmt(i)+'</h2><div class="pmain"><div class="pring'+(s>=FULL?' done':'')+'">'+ring1(96,11,Math.min(1,s/FULL),'day'+i,s>=FULL?SOFT2:SOFT,'Cases du jour : '+s+' sur 6')+'<span class="pnum"><b class="cnt" data-k="n'+i+'" data-v="'+s+'">'+s+'</b><i>/ 6</i></span></div><div class="ptxt"><span class="pmsg">'+msg2+'</span><span class="phint">'+'Les 6 cases ferment l’anneau. 3 cases valident le jour.'+'</span></div></div>';
   h+='<div class="pweek"><button class="wnav" data-act="day" data-d="-7" aria-label="Semaine précédente"'+(wk<=0?' disabled':'')+'>'+ic('chevL',20)+'</button>'+range(7).map(k=>{const di=wk*7+k;if(di>=N)return '<span></span>';const sc=score(di);return '<button class="pday'+(di===i?' sel':'')+(di===t?' now':'')+(di>t?' fut':'')+'" data-act="seld" data-i="'+di+'" aria-label="'+fmt(di)+', '+sc+' cases sur 6"><span class="dl">'+DL[k]+'</span>'+ring1(40,5,Math.min(1,sc/FULL),'w'+di,SOFT,'',`<text x="20" y="24.5" text-anchor="middle" font-size="13" font-weight="700" fill="#2D2756">${dateOf(di).getUTCDate()}</text>`)+'</button>';}).join('')+'<button class="wnav" data-act="day" data-d="7" aria-label="Semaine suivante"'+(wk>=5?' disabled':'')+'>'+ic('chevR',20)+'</button></div></div></section>';
   h+='<section class="block"><div class="sec-title"><h3>Mes <span class="k">cases</span> du jour</h3></div><div class="tiles">';
-  HAB.forEach((b,k)=>{const on=has(i,b.id);h+='<button class="tile ccard '+b.tone+(on?' on':'')+'" data-act="tick" data-h="'+b.id+'" aria-pressed="'+on+'"><span class="top"><span class="ico">'+ic(b.icon)+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt">'+(b.k===1?'<b>'+b.t1+'</b><span class="l">'+b.t2+'</span>':'<span class="l">'+b.t1+'</span><b>'+b.t2+'</b>')+(b.sub?'<span class="sub">'+b.sub+'</span>':'')+'</span></button>';});
+  const TL={};
+  HAB.forEach((b,k)=>{const on=has(i,b.id);TL[b.id]='<button class="tile ccard '+b.tone+(on?' on':'')+'" data-act="tick" data-h="'+b.id+'" aria-pressed="'+on+'"><span class="top"><span class="ico">'+ic(b.icon)+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt">'+(b.k===1?'<b>'+b.t1+'</b><span class="l">'+b.t2+'</span>':'<span class="l">'+b.t1+'</span><b>'+b.t2+'</b>')+(b.sub?'<span class="sub">'+b.sub+'</span>':'')+'</span></button>';});
   const w=Math.floor(i/7),rc=renfoWeek(w),ron=has(i,'renfo');
-  h+='<button class="tile ccard pe3'+(ron?' on':'')+'" data-act="tick" data-h="renfo" aria-pressed="'+ron+'"><span class="top"><span class="ico">'+ic('dumbbell')+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt"><span class="l">Séance</span><b>de renfo</b><span class="sub">'+rc+' sur 3 cette semaine</span></span></button>';
+  TL.renfo='<button class="tile ccard pe3'+(ron?' on':'')+'" data-act="tick" data-h="renfo" aria-pressed="'+ron+'"><span class="top"><span class="ico">'+ic('dumbbell')+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt"><span class="l">Séance</span><b>de renfo</b><span class="sub">'+rc+' sur 3 cette semaine</span></span></button>';
+  h+=['renfo','eat','unplug','sleep','water','move'].map(id=>TL[id]||'').join('');
   h+='</div>';
   if(!ok)h+='<p class="locked-note">Ce jour n’est pas encore arrivé, tu pourras cocher le moment venu.</p>';
   h+='</section>';
@@ -2053,7 +2055,7 @@ function pasteHealth(){
   }).catch(()=>toast('Lecture du presse-papiers impossible'));
 }
 /* ---------- mise à jour automatique : recharge si une version plus récente est en ligne ---------- */
-var APPVER='3 déc. 11h55';
+var APPVER='3 déc. 12h05';
 function checkUpdate(manual){
   try{
     fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{
