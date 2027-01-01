@@ -633,8 +633,10 @@ label.btn{cursor:pointer;margin-top:10px}
 .pbar button.go{background:#CFD1F5;color:#2E2646}
 .toast{z-index:60}
 .segs{grid-template-columns:repeat(7,1fr)}
-.tiles .tile.ccard,.tiles .tile.ccard.on{min-height:150px}
-.tiles .tile.ccard.wide{min-height:128px}
+.tq1,.tq2{--c-bg:#CFECE8;--c-tile:#B2DFDA;--c-fg:#1D4C4A;--c-ic:#25807A}
+.tiles .tile.ccard,.tiles .tile.ccard.on{aspect-ratio:1;min-height:0}
+.tiles .tile.ccard.wide,.tiles .tile.ccard.wide.on{aspect-ratio:auto;min-height:150px}
+@media(max-width:389px){.tiles .tile.ccard{padding:14px;gap:8px}.tiles .tile.ccard .tt{font-size:22px}}
 .today-head+section.block{margin-top:16px}
 .banner.today-head{min-height:0;padding:28px 20px 22px}
 .banner.today-head h2{margin:12px 0 6px}
@@ -678,13 +680,13 @@ const ICONS={
 const ic=(n,s)=>{s=s||24;return '<svg class="i" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke-width="'+(36/s).toFixed(2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[n]+'</svg>';};
 
 const HAB=[
-  {id:'photo',label:'Ma photo',t1:'Ma',t2:'photo',k:2,icon:'cam',tone:'la2',fam:'la'},
+  {id:'photo',label:'Ma photo',t1:'Ma',t2:'photo',k:2,icon:'cam',tone:'tq2',fam:'tq'},
   {id:'move',label:'Bouger 30 min',t1:'Bouger',t2:'30 minutes',k:1,icon:'pulse',tone:'pe2',fam:'pe'},
-  {id:'renfo',label:'Salle de sport',t1:'Salle',t2:'de sport',k:1,icon:'dumbbell',tone:'pe3',fam:'pe'},
-  {id:'sleep',label:'Dormir 7 à 9 h',t1:'Dormir',t2:'7 à 9 h',k:1,icon:'moon',tone:'la3',fam:'la'},
+  {id:'eat',label:'Bien manger',t1:'Bien',t2:'manger',k:2,icon:'apple',tone:'gr2',fam:'gr'},
+  {id:'sleep',label:'Dormir 7 à 9 h',t1:'Dormir',t2:'7 à 9 h',k:1,icon:'moon',tone:'la2',fam:'la'},
   {id:'water',label:'Boire 2 L d’eau',t1:'Boire',t2:'2 L d’eau',k:1,icon:'drop',tone:'bl2',fam:'bl',bonus:true},
   {id:'unplug',label:'Un moment pour moi',t1:'Un moment',t2:'pour moi',k:1,sub:'à la place du scroll',icon:'heart',tone:'pi2',fam:'pi'},
-  {id:'eat',label:'Bien manger',t1:'Bien',t2:'manger',k:2,icon:'apple',tone:'gr2',fam:'gr'}
+  {id:'renfo',label:'Salle de sport',t1:'Salle',t2:'de sport',k:1,icon:'dumbbell',tone:'la3',fam:'la'}
 ];
 
 const RULE_H=['<span class="k">3 séances</span> de renfo par semaine','<span class="k">Bouger</span> 30 minutes par jour','Bien <span class="k">nourrir</span> son corps','Remplacer le <span class="k">scroll</span> par un moment qui fait du bien','<span class="k">7 à 9 heures</span> de sommeil par nuit'];
