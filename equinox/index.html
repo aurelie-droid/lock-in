@@ -577,20 +577,20 @@ body.dk nav.tabs button{color:#B9BCF0}
 body.dk nav.tabs button.on{background:#52497E;color:#ECEBFA}
 
 /* accents pêche sur le programme foncé */
-body.dk .picker .chip.on{background:#F0BB92;color:#3A2410}
-body.dk .banner .pill{color:#F6D0B4;border-color:#F0BB92}
-body.dk .ptop .pcount{color:#F6D0B4}
-body.dk .bar>i{background:repeating-linear-gradient(135deg,#F0BB92 0 5px,#E8A87A 5px 10px)}
-body.dk .ex.done{background:#4A3F73;box-shadow:inset 4px 0 0 #F0BB92}
-body.dk .ex .ok.on{background:#F0BB92;border-color:#F0BB92;color:#3A2410}
-body.dk .ex .vid a{color:#F6D0B4}
-body.dk .ex .log:focus{outline:2px solid #F0BB92;outline-offset:0}
-body.dk .ex .meta b{color:#F6D0B4}
-body.dk .group .gh h3:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#F0BB92;margin-right:8px;vertical-align:1px}
-body.dk .btn{background:#F0BB92;color:#3A2410}
-body.dk .daynav .lbl span{color:#F6D0B4}
-body.dk nav.tabs button.on{background:#F0BB92;color:#3A2410}
-body.dk .ptop h3 .si{color:#F0BB92}
+body.dk .picker .chip.on{background:#C9CBFA;color:#2B2342}
+body.dk .banner .pill{color:#D2D4F6;border-color:#C9CBFA}
+body.dk .ptop .pcount{color:#D2D4F6}
+body.dk .bar>i{background:repeating-linear-gradient(135deg,#C9CBFA 0 5px,#8E86D4 5px 10px)}
+body.dk .ex.done{background:#4A3F73;box-shadow:inset 4px 0 0 #C9CBFA}
+body.dk .ex .ok.on{background:#C9CBFA;border-color:#C9CBFA;color:#2B2342}
+body.dk .ex .vid a{color:#D2D4F6}
+body.dk .ex .log:focus{outline:2px solid #C9CBFA;outline-offset:0}
+body.dk .ex .meta b{color:#D2D4F6}
+body.dk .group .gh h3:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9CBFA;margin-right:8px;vertical-align:1px}
+body.dk .btn{background:#C9CBFA;color:#2B2342}
+body.dk .daynav .lbl span{color:#D2D4F6}
+body.dk nav.tabs button.on{background:#C9CBFA;color:#2B2342}
+body.dk .ptop h3 .si{color:#C9CBFA}
 .bgico.mk{opacity:1!important;color:inherit}
 /* photos */
 nav.tabs .in{grid-template-columns:repeat(5,1fr)}
@@ -625,7 +625,7 @@ label.btn{cursor:pointer;margin-top:10px}
 .pstage video.mir{transform:scaleX(-1)}
 .pstage .pghost{opacity:.3}
 .pstage .pimg{position:absolute;max-width:none;user-select:none;pointer-events:none}
-.pcount{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;font-weight:800;text-shadow:0 2px 20px rgba(45,39,86,.8);pointer-events:none}
+.pcd{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;font-weight:800;text-shadow:0 2px 20px rgba(45,39,86,.8);pointer-events:none}
 .pzoom{display:flex;gap:12px;align-items:center;width:100%;max-width:420px;font-weight:700;font-size:14px}
 .pzoom input{flex:1;accent-color:#CFD1F5}
 .pbar{display:flex;gap:10px;justify-content:center;width:100%;max-width:420px}
@@ -641,6 +641,26 @@ label.btn{cursor:pointer;margin-top:10px}
 .banner.today-head{min-height:0;padding:28px 20px 22px}
 .banner.today-head h2{margin:12px 0 6px}
 .banner.today-head .bgico svg{width:170px;height:170px}
+/* onglet photos : camaïeu turquoise */
+body.ph{--ink:#1D4C4A;--wine:#25706B;--red:#1F6561;--pale:#F2FBFA;--rose-50:#E3F4F2;--rose-100:#CFECE8;--rose-200:#B2DFDA;--rose-400:#6FC0B8;--bg:#F8FDFC;--shadow:0 6px 20px rgba(29,76,74,.1)}
+body.ph .bgico svg{color:#6FC0B8}
+body.ph .banner .bgico{opacity:.45}
+body.ph .pframe{background:#1F6561}
+body.ph .pc{background:#E3F4F2}
+body.ph .pc.sel{outline-color:#1F6561}
+body.ph .pc.has b{text-shadow:0 1px 4px rgba(29,76,74,.9)}
+body.ph nav.tabs{background:rgba(248,253,252,.96);border-top-color:#CFECE8}
+body.ph nav.tabs button{color:#25706B}
+body.ph nav.tabs button.on{background:#CFECE8;color:#1D4C4A}
+body.ph .pov{background:#123B39;color:#E3F4F2}
+body.ph .pstage{background:#1F6561}
+body.ph .pbar button{background:#1F6561;color:#E3F4F2}
+body.ph .pbar button.go{background:#CFECE8;color:#123B39}
+body.ph .pzoom input{accent-color:#CFECE8}
+body.ph .pcd{text-shadow:0 2px 20px rgba(18,59,57,.8)}
+body.ph .toast{background:#1F6561}
+body.ph .btn{background:#1F6561;color:#F2FBFA}
+body.ph .btn.soft{background:#E3F4F2;color:#1D4C4A}
 </style>
 </head>
 <body>
@@ -1082,7 +1102,7 @@ function render(){
   const v={aujourdhui:viewToday,poids:viewPoids,suivi:viewSuivi,photos:viewPhotos,programme:viewProg,regles:viewRegles}[tab]();
   document.getElementById('view').innerHTML=v+'<p class="foot">Inspiré de l’Opération Lock-in de zoeamalys · <a href="'+NOTION_URL+'">page d’origine</a><br>Photos des exercices : free-exercise-db, domaine public.</p>';
   document.getElementById('tabs').innerHTML=TABS.map(t=>'<button class="'+(t[0]===tab?'on':'')+'" data-act="tab" data-v="'+t[0]+'" aria-current="'+(t[0]===tab)+'">'+(t[2]==='cam'?pi('camera',26):ic(t[2],26))+t[1]+'</button>').join('');
-  document.body.classList.toggle('dk',tab==='programme');
+  document.body.classList.toggle('dk',tab==='programme');document.body.classList.toggle('ph',tab==='photos');
   document.title='Solstice';
   window.scrollTo(0,y);
 }
@@ -1205,7 +1225,7 @@ function guideSvg(pose){
   const body=pose==='profil'
     ?'<circle cx="455" cy="190" r="82"/><rect x="415" y="255" width="80" height="70" rx="30"/><path d="M400 300Q500 290 520 400Q535 480 500 555Q495 620 510 690Q500 745 420 740Q355 725 362 660Q395 580 392 520Q360 420 370 350Q375 305 400 300Z"/><rect x="396" y="690" width="108" height="402" rx="52"/><rect x="396" y="1058" width="160" height="36" rx="18"/>'
     :'<circle cx="450" cy="188" r="84"/><rect x="412" y="255" width="76" height="70" rx="28"/><path d="M330 310Q450 285 570 310Q590 320 585 350L545 470Q530 530 562 610Q585 660 575 700L325 700Q315 660 338 610Q370 530 355 470L315 350Q310 320 330 310Z"/>'+leg(340)+leg(468)+'<path d="M322 318L262 590Q252 625 282 632Q308 636 316 606L372 370Z"/><path d="M578 318L638 590Q648 625 618 632Q592 636 584 606L528 370Z"/>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" preserveAspectRatio="xMidYMid meet"><g opacity=".34"><g fill="#CFD1F5">'+body+'</g></g><g fill="#CFD1F5" opacity=".85"><rect x="150" y="100" width="600" height="4" rx="2"/><rect x="150" y="1094" width="600" height="4" rx="2"/></g></svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" preserveAspectRatio="xMidYMid meet"><g opacity=".34"><g fill="#CFECE8">'+body+'</g></g><g fill="#CFECE8" opacity=".85"><rect x="150" y="100" width="600" height="4" rx="2"/><rect x="150" y="1094" width="600" height="4" rx="2"/></g></svg>';
 }
 const guideUrl=p=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(guideSvg(p));
 
@@ -1236,7 +1256,7 @@ function viewPhotos(){
   if(!pday)pday=pmax();if(!pmonth)pmonth=pday.slice(0,7);
   const k=pday+'|'+pose,ph=PHOTOS[k],q=phase(pidx(pday));
   const count=new Set(Object.keys(PHOTOS).map(x=>x.split('|')[0])).size;
-  let h=banner(count+(count>1?' jours en photo':' jour en photo'),'<span class="l">Mes</span><br>photos','Même heure, même endroit, même cadre. Du 1er janvier au solstice d’été.','la1');
+  let h=banner(count+(count>1?' jours en photo':' jour en photo'),'<span class="l">Mes</span><br>photos','Même heure, même endroit, même cadre. Du 1er janvier au solstice d’été.','tq1');
   h+='<section class="block"><div class="card"><div class="daynav"><button class="circ" data-ph="day" data-d="-1" aria-label="Jour précédent"'+(pday<=pmin()?' disabled':'')+'>'+ic('chevL')+'</button><div class="lbl"><b>'+cap(plabel(pday))+'</b></div><button class="circ" data-ph="day" data-d="1" aria-label="Jour suivant"'+(pday>=pmax()?' disabled':'')+'>'+ic('chevR')+'</button></div>';
   h+='<p class="pcyc">'+(q?'<i style="background:'+PHC[q.k][0]+'"></i>Jour '+q.c+' du cycle, '+q.n:'Renseigne ton cycle dans « Suivi » pour le voir ici.')+'</p>';
   h+='<div class="pchips">'+POSES.map(p=>'<button class="chip'+(p[0]===pose?' on':'')+'" data-ph="pose" data-v="'+p[0]+'">'+p[1]+(PHOTOS[pday+'|'+p[0]]?' ✓':'')+'</button>').join('')+'</div>';
@@ -1261,7 +1281,7 @@ function viewPhotos(){
   }
   h+='</div>'+(cycOn()?'<div class="pleg">'+Object.keys(PHC).map(x=>'<span><i style="background:'+PHC[x][0]+'"></i>'+PHC[x][1]+'</span>').join('')+'</div>':'')+'</div></section>';
   /* repères et sauvegarde */
-  h+='<section class="block"><div class="sec-title"><h3>Mes <span class="k">repères</span></h3></div><div class="card t la1"><p>Le matin, à jeun, même pièce et même lumière, même tenue ajustée. Téléphone droit, à hauteur de hanches, au même endroit à chaque fois. Tête sur le repère du haut, pieds sur celui du bas. Bras légèrement écartés de face, le long du corps de profil, sans rentrer le ventre.</p><p class="muted" style="margin-top:8px">D’un jour à l’autre, on voit surtout la lumière, la posture et le cycle. Compare plutôt d’un mois sur l’autre, au même jour du cycle.</p><button class="btn soft" data-ph="png">'+pi('dl')+'Télécharger le guide en PNG</button></div></section>';
+  h+='<section class="block"><div class="sec-title"><h3>Mes <span class="k">repères</span></h3></div><div class="card t tq1"><p>Le matin, à jeun, même pièce et même lumière, même tenue ajustée. Téléphone droit, à hauteur de hanches, au même endroit à chaque fois. Tête sur le repère du haut, pieds sur celui du bas. Bras légèrement écartés de face, le long du corps de profil, sans rentrer le ventre.</p><p class="muted" style="margin-top:8px">D’un jour à l’autre, on voit surtout la lumière, la posture et le cycle. Compare plutôt d’un mois sur l’autre, au même jour du cycle.</p><button class="btn soft" data-ph="png">'+pi('dl')+'Télécharger le guide en PNG</button></div></section>';
   h+='<section class="block"><div class="card"><p class="muted">Tes photos restent sur ce téléphone, elles ne sont envoyées nulle part. Si tu supprimes l’app, elles sont effacées : fais une copie de temps en temps. La sauvegarde texte ne les contient pas.</p><button class="btn soft" data-ph="backup">'+pi('dl')+'Sauvegarder toutes les photos</button><label class="btn soft">Restaurer une sauvegarde<input type="file" accept=".json,application/json" id="prestore" hidden></label></div></section>';
   return h;
 }
@@ -1282,7 +1302,7 @@ function poverlay(inner){
 }
 function prevShot(){const a=Object.keys(PHOTOS).filter(x=>x.split('|')[1]===pose&&x<P.key).sort();return a.length?PHOTOS[a[a.length-1]].url:'';}
 const head=t=>'<div class="ptopbar"><button data-ph="close">Fermer</button><b>'+t+'</b><span></span></div>';
-function stageHtml(media){const g=prevShot();return '<div class="pstage">'+media+(g&&ghost?'<img class="pghost" src="'+g+'" alt="">':'')+'<img class="pg" src="'+guideUrl(pose)+'" alt=""><div class="pcount" aria-live="assertive"></div></div>';}
+function stageHtml(media){const g=prevShot();return '<div class="pstage">'+media+(g&&ghost?'<img class="pghost" src="'+g+'" alt="">':'')+'<img class="pg" src="'+guideUrl(pose)+'" alt=""><div class="pcd" aria-live="assertive"></div></div>';}
 
 async function openCam(facing){
   const el=poverlay(head(POSES.find(p=>p[0]===pose)[1])+stageHtml('<video playsinline muted autoplay></video>')+'<div class="pbar"><button data-ph="flip">Retourner</button><button class="go" data-ph="shoot" data-s="10">Dans 10 s</button><button data-ph="shoot" data-s="3">Dans 3 s</button></div>');
@@ -1297,7 +1317,7 @@ function beep(f){try{const a=P.ac,o=a.createOscillator(),g=a.createGain();o.freq
 function countdown(sec){
   if(!P||!P.stream||P.iv)return;
   try{P.ac=P.ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
-  const out=P.el.querySelector('.pcount');let n=sec;out.textContent=n;
+  const out=P.el.querySelector('.pcd');let n=sec;out.textContent=n;
   P.iv=setInterval(()=>{n--;if(n>0){out.textContent=n;if(n<=3)beep(660);}else{clearInterval(P.iv);P.iv=null;out.textContent='';beep(990);shoot();}},1000);
 }
 async function shoot(){
@@ -1341,7 +1361,7 @@ document.addEventListener('click',async e=>{
   else if(a==='shoot')countdown(Number(el.dataset.s));
   else if(a==='valid'){
     if(!P||!P.img)return;const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d'),r=rect();
-    x.fillStyle='#ECEDFB';x.fillRect(0,0,PW,PH);x.drawImage(P.img,r[0],r[1],r[2],r[3]);
+    x.fillStyle='#E3F4F2';x.fillRect(0,0,PW,PH);x.drawImage(P.img,r[0],r[1],r[2],r[3]);
     const me=P,blob=await toBlob(c);if(P===me&&await pput(me.key,blob)){pclose();render();toast('Photo enregistrée');}
   }
   else if(a==='share'){const k=pday+'|'+pose;if(PHOTOS[k])pshare(PHOTOS[k].blob,'solstice-'+pday+'-'+pose+'.jpg');}
