@@ -661,19 +661,15 @@ body.ph .pcd{text-shadow:0 2px 20px rgba(18,59,57,.8)}
 body.ph .toast{background:#1F6561}
 body.ph .btn{background:#1F6561;color:#F2FBFA}
 body.ph .btn.soft{background:#E3F4F2;color:#1D4C4A}
-/* repère du jour, discret */
-.mini{margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;background:#3A3156;color:#ECEBFA}
-.mtop{display:flex;align-items:center;gap:10px}
-.mlogo{line-height:0}.mlogo svg{width:36px;height:36px}
-.mini h2{font-size:22px;color:inherit;flex:1}
-.mday{font-size:13px;color:#C9CBFA}
-.mnav{display:flex;align-items:center;gap:8px;margin:6px 0 6px;font-size:14px}
-.mnav span{flex:1}.mnav b{color:#C9CBFA}
-.mnav button{width:32px;height:32px;border-radius:50%;background:#52497E;color:#ECEBFA;display:grid;place-items:center}
+/* repère du jour, discret, sous le bandeau d'accueil */
+.mini{margin-top:12px;color:var(--ink)}
+.mnav{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;color:var(--wine)}
+.mnav span{flex:1}.mnav b{color:var(--ink)}
+.mnav button{width:32px;height:32px;border-radius:50%;background:var(--rose-50);color:var(--ink);display:grid;place-items:center}
 .mnav button:disabled{opacity:.35}
 .msegs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.msegs i{height:4px;border-radius:99px;background:#52497E}
-.msegs i.on{background:#CFD1F5}
+.msegs i{height:4px;border-radius:99px;background:var(--rose-100)}
+.msegs i.on{background:#3A3156}
 .mini+section.block{margin-top:14px}
 </style>
 </head>
@@ -1038,9 +1034,11 @@ function viewToday(){
   const pct=nextX?Math.round((x-LEVELS[l][0])/(nextX-LEVELS[l][0])*100):100;
   const msg=['La journée commence ici.','C’est lancé.','Ça prend forme.','À mi-chemin.','Belle lancée.','Presque là.','Plus qu’une case.','Journée parfaite.'][s];
   const dayPill=t<D0?'Départ le 1er janvier':(t>=N?'Terminé':'Jour '+(Math.min(t,N-1)-D0+1)+' sur '+ND);
-  let h='<header class="mini"><div class="mtop"><span class="mlogo" aria-hidden="true">'+MARK+'</span><h2>Solstice</h2><span class="mday">'+dayPill+'</span></div>';
+  const hello=new Date().getHours()>=18?'Bonsoir':'Bonjour';
+  let h=banner(dayPill,'Solstice',hello+', contente de te retrouver.','la3');
+  h+='<div class="mini">';
   h+='<div class="mnav"><button data-act="day" data-d="-1" aria-label="Jour précédent"'+(i<=D0?' disabled':'')+'>'+ic('chevL',18)+'</button><span>'+(i===t?'Aujourd’hui, ':'')+fmt(i)+'</span><b>'+s+' / 7</b><button data-act="day" data-d="1" aria-label="Jour suivant"'+(i>=N-1?' disabled':'')+'>'+ic('chevR',18)+'</button></div>';
-  h+='<div class="msegs">'+range(7).map(k=>'<i class="'+(k<s?'on':'')+'"></i>').join('')+'</div></header>';
+  h+='<div class="msegs">'+range(7).map(k=>'<i class="'+(k<s?'on':'')+'"></i>').join('')+'</div></div>';
   h+='<section class="block"><div class="tiles">';
   const rc=renfoWeek(Math.floor(i/7));
   HAB.forEach((b,k)=>{const on=has(i,b.id),sub=b.id==='renfo'?rc+' sur 3 cette semaine':b.sub;h+='<button class="tile ccard '+(k===6?'wide ':'')+b.tone+(on?' on':'')+'" data-act="tick" data-h="'+b.id+'" aria-pressed="'+on+'"><span class="top"><span class="ico">'+hi(b.icon)+'</span><span class="chk">'+ic('check',16)+'</span></span><span class="tt">'+(b.k===1?'<b>'+b.t1+'</b><span class="l">'+b.t2+'</span>':'<span class="l">'+b.t1+'</span><b>'+b.t2+'</b>')+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></button>';});
