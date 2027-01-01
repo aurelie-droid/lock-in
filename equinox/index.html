@@ -189,6 +189,20 @@ body.t-suivi{--g:var(--gs)}body.t-photos{--g:var(--gp)}body.t-programme{--g:var(
 .bk.cr .dim{opacity:1;color:var(--mute)}.dim{opacity:.72}
 nav.tabs button{color:var(--mute)}nav.tabs button.on{color:var(--a)}
 .hd h2 b{display:inline;font-weight:700;color:var(--a)}
+/* aucun gris : les textes secondaires prennent la teinte de l'onglet */
+.meta,.lf-f span,.field label,.nums span,.pcal .dow,.bk-l,.st span,.pleg,.pcmp figcaption,.rm{color:var(--mute);opacity:1}
+.ex.done .meta{color:var(--mute)}
+input::placeholder,textarea::placeholder,.ex .log::placeholder{color:var(--mute);opacity:.75}
+button:disabled,.btn:disabled{opacity:1;color:color-mix(in srgb,var(--a) 35%,transparent)}
+.circ,.daynav .circ{color:var(--a)}.circ:disabled{color:color-mix(in srgb,var(--a) 35%,transparent)}
+.weeks button:disabled,.pc:disabled{color:color-mix(in srgb,var(--a) 45%,transparent)}
+.caps button:disabled{opacity:1}
+/* photos d'exercices teintées corail, sans gris */
+.exph{isolation:isolate;background:#fff}.exph img{filter:grayscale(1) brightness(1.1)}
+.exph::after{content:"";position:absolute;inset:0;background:#F0664C;mix-blend-mode:screen;pointer-events:none}
+.exn{background:#FFEDE7}
+.exph img{filter:grayscale(1) contrast(1.45) brightness(.92)}
+.card.light svg text{fill:var(--mute)}
 </style>
 </head>
 <body>
